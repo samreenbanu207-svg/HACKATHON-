@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Student Activity Tracker</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <h1>📋 Student Activity Tracker</h1>
+  <p>Track your learning activities and monitor your progress</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+  <button onclick="showPage('activities',this)">☰ Activities</button>
+  <button onclick="showPage('progress',this)">📊 Progress</button>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <h2>Welcome Back! 👋</h2>
+  <div class="stats" id="home-stats"></div>
+  <h2>Recent Activities</h2>
+  <div id="home-recent"></div>
+</div>
+
+<!-- ACTIVITIES -->
+<div class="page" id="page-activities">
+  <h2>All Activities</h2>
+  <div class="filters">
+    <button class="f-btn active" onclick="setFilter('all',this)">All</button>
+    <button class="f-btn" onclick="setFilter('pending',this)">Pending</button>
+    <button class="f-btn" onclick="setFilter('completed',this)">Completed</button>
+  </div>
+  <div id="act-list"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="page" id="page-progress">
+  <h2>Progress Overview</h2>
+  <div class="prog-box">
+    <div class="big-num" id="pg-frac">0<span>/0</span></div>
+    <div class="prog-lbl">Activities Completed</div>
+    <div class="bar-track"><div class="bar-fill" id="pg-bar" style="width:0%"></div></div>
+    <div class="pct"><strong id="pg-pct">0%</strong> completion rate</div>
+  </div>
+  <h2>By Subject</h2>
+  <div id="pg-subjects"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
